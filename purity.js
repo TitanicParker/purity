@@ -65,14 +65,14 @@ function renderPractice(){
   const isS=route==='sentences';const d=(isS?records:dialogues)[index-1];const faces=['Encounter','Reading'];
   let body;const top='<div class="card-top"><strong>'+(isS?'Sentence '+esc(d.id):'Ordinary dialogue')+'</strong><span>'+(face===0?'Find the operative centre':'Working examination')+'</span></div>';
   if(isS){
-    body=face===0?top+'<div class="sentence-text">'+esc(d.sentence)+'</div><p class="cue">What changed? What made it sufficient? What remains?</p>':top+'<p class="practice-result">'+esc(d.centre)+'</p>'+pSection('What changed?',d.change)+pSection('What made it sufficient?',d.sufficiency)+pSection('What remains?',d.remains)+pSection('Diagnostic alteration',d.diagnostic);
+    body=face===0?top+'<div class="sentence-text">'+esc(d.sentence)+'</div><p class="cue">What changed? Where does its sufficiency appear? What remains?</p>':top+'<p class="practice-result">'+esc(d.centre)+'</p>'+pSection('What changed?',d.change)+pSection('Where does its sufficiency appear?',d.sufficiency)+pSection('What remains?',d.remains)+pSection('Diagnostic alteration',d.diagnostic);
     $('practice-source').href=sourceCorpus+'#'+d.id.toLowerCase();
   } else {
     let c=getCell(d.n);
-    body=face===0?top+'<h2 style="margin-top:20px;font-size:1.75rem">'+esc(d.title)+'</h2>'+d.lines.map(x=>x.speaker?'<div class="dialogue-line"><strong>'+esc(x.speaker)+'</strong><span>'+esc(x.text)+'</span></div>':'<p class="dialogue-setting">'+esc(x.text)+'</p>').join('')+'<p class="cue" style="margin-top:15px">Turn for the structural reading</p>':top+'<p class="practice-result">'+pad(c.n)+' · '+esc(c.name)+'</p><p style="font-size:.78rem;color:var(--muted)">Selected earlier dialogue; intended reading, not a canonical assignment.</p>'+pSection('What changed?',d.change)+pSection('What made it sufficient?',d.sufficiency)+pSection('What remains?',d.remains)+pSection('Closest rival in the original reading',d.rival)+'<div style="margin-top:20px"><a class="text-link" href="'+cellID(c.n)+'">Open the current conceptual card</a></div>';
+    body=face===0?top+'<h2 style="margin-top:20px;font-size:1.75rem">'+esc(d.title)+'</h2>'+d.lines.map(x=>x.speaker?'<div class="dialogue-line"><strong>'+esc(x.speaker)+'</strong><span>'+esc(x.text)+'</span></div>':'<p class="dialogue-setting">'+esc(x.text)+'</p>').join('')+'<p class="cue" style="margin-top:15px">Turn for the structural reading</p>':top+'<p class="practice-result">'+pad(c.n)+' · '+esc(c.name)+'</p><p style="font-size:.78rem;color:var(--muted)">Earlier working reading, not a canonical assignment. Comparison uses the current reference.</p>'+pSection('What changed?',d.change)+pSection('Where does its sufficiency appear?',d.sufficiency)+pSection('What remains?',d.remains)+pSection('Comparison with the current reference',d.rival)+'<div style="margin-top:20px"><a class="text-link" href="'+cellID(c.n)+'">Open the current conceptual card</a></div>';
     $('practice-source').href=sourceDialogue;
   }
-  $('practice-deck').innerHTML=deckHTML({label:isS?'Operative centre corpus':'Ordinary conversations',counter:index+' / '+(isS?records.length:dialogues.length),color:isS?'#3e6c58':colors[Math.floor((d.n-1)/9)],body,count:2,faces,current:face});
+  $('practice-deck').innerHTML=deckHTML({label:isS?'Corpus of Operative Centres':'Ordinary conversations',counter:index+' / '+(isS?records.length:dialogues.length),color:isS?'#3e6c58':colors[Math.floor((d.n-1)/9)],body,count:2,faces,current:face});
   bindDeck(2,isS?records.length:dialogues.length);
 }
 function flip(count,target){
