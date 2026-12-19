@@ -3,6 +3,7 @@
 const D=window.PURITY_DATA, cells=D.cells, records=D.records, dialogues=D.dialogues, reading=D.reading;
 const families=['Differentiation','Opening','Relating','Correction','Integration','Settlement'];
 const topologies=['Focal','Distributed','Release'], persist=['Standing','Bearing','Efficacy'];
+const attention={Focal:'Toward',Distributed:'Across',Release:'Away'}, rest={Standing:'Is',Bearing:'With',Efficacy:'Does'};
 const colors=['#607a92','#667d4a','#a46c45','#98665f','#387368','#736488'], backgrounds=['#dce6ed','#e5ebd7','#f2e3d3','#eee0da','#d8e9e2','#e8e1ed'];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
@@ -53,7 +54,7 @@ function deckHTML({label,counter,color,body,count,faces,current,familySelect=fal
 function readMarkup(c){return '<dl class="reading-list">'+c.readings.map(r=>'<div><dt>'+esc(r.axis)+'</dt><dd><strong>'+esc(r.root)+'</strong> — '+esc(r.reading)+'</dd></div>').join('')+'</dl>'}
 function renderCard(){
   const c=getCell(index), f=Math.floor((index-1)/9), faces=['Recognition','Definition & schema','Crossings'];
-  const top='<div class="card-top"><strong>'+esc(c.t)+'</strong><span>'+esc(c.h)+' · '+esc(c.p)+'</span></div>';
+  const top='<div class="card-top"><strong>'+esc(c.t)+'</strong><span>'+esc(face===0?attention[c.h]:c.h)+' · '+esc(face===0?rest[c.p]:c.p)+'</span></div>';
   let body=face===0?top+'<div class="centered"><h2>'+esc(c.name)+'</h2><blockquote>'+esc(c.utterance)+'</blockquote></div><p class="cue">Tap to turn</p>':face===1?top+'<h2>'+esc(c.name)+'</h2><div class="card-body"><p>'+esc(c.definition)+'</p><div class="card-section"><h3>Relational schema</h3><p>'+esc(c.schema)+'</p></div></div>':top+'<h2>'+esc(c.name)+'</h2>'+readMarkup(c);
   $('card-deck').innerHTML=deckHTML({label:c.t,counter:pad(index)+' / 54',color:colors[f],body,count:3,faces,current:face,familySelect:true});
   $('card-reference').href='Conceptual_Alchemy_The_System.html#cell-'+pad(c.n);
@@ -129,7 +130,7 @@ function renderReading(){
 }
 function renderIndex(){
   let q=$('card-search').value.toLowerCase().trim();
-  $('index-grid').innerHTML=cells.filter(c=>!q||[c.name,c.t,c.h,c.p,pad(c.n),String(c.n)].some(s=>s.toLowerCase().includes(q))).map(c=>'<a href="'+cellID(c.n)+'"><span>'+pad(c.n)+' · '+esc(c.t)+'</span>'+esc(c.name)+'</a>').join('')||'<p>No matching cards.</p>';
+  $('index-grid').innerHTML=cells.filter(c=>!q||[c.name,c.t,c.h,c.p,attention[c.h],rest[c.p],pad(c.n),String(c.n)].some(s=>s.toLowerCase().includes(q))).map(c=>'<a href="'+cellID(c.n)+'"><span>'+pad(c.n)+' · '+esc(c.t)+'</span>'+esc(c.name)+'</a>').join('')||'<p>No matching cards.</p>';
   $('index-grid').querySelectorAll('a').forEach(a=>a.onclick=()=>{$('card-index').close()});
 }
 $('index-open').onclick=()=>{$('card-search').value='';renderIndex();$('card-index').showModal();$('card-search').focus()};
