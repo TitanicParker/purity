@@ -123,7 +123,7 @@ function renderGeometry(){
 }
 function renderReading(){
   const r=reading[index-1];
-  $('reading-nav').innerHTML=reading.map((d,i)=>'<a class="'+(index===i+1?'active':'')+'" href="#reading/'+(i+1)+'" '+(index===i+1?'aria-current="page"':'')+'>'+esc(d.title)+'</a>').join('');
+  $('reading-nav').innerHTML=reading.map((d,i)=>(d.series&&reading[i-1]?.series!==d.series?'<div class="reader-label" style="font-weight:650;margin:20px 0 0;padding-bottom:8px;grid-column:1 / -1">'+esc(d.series)+'</div>':'')+'<a class="'+(index===i+1?'active':'')+'" href="#reading/'+(i+1)+'" '+(index===i+1?'aria-current="page"':'')+'>'+esc(d.title)+'</a>').join('');
   // All source text is escaped; paragraphs are preserved.
   const prose=r.body.split(/\n\s*\n/).map(p=>p.trim()).filter(p=>p&&p!=='---').map(p=>'<p>'+esc(p.replace(/^\*|\*$/g,'').replace(/\*\*/g,'')).replace(/\n/g,'<br>')+'</p>').join('');
   $('reading-content').innerHTML='<div class="reader-label">'+esc(r.subtitle)+'</div><h2>'+esc(r.title)+'</h2><div class="prose">'+prose+'</div>'+(r.editorial?'<p style="font-size:.8rem;color:var(--muted)">'+esc(r.editorial)+'</p>':'')+'<a class="source-link" href="'+esc(r.source)+'">Read the source →</a><div class="reader-nav-foot">'+(index>1?'<a href="#reading/'+(index-1)+'">← Previous reading</a>':'<span></span>')+(index<reading.length?'<a href="#reading/'+(index+1)+'">Next reading →</a>':'<a href="#home">Return to Purity →</a>')+'</div>';
