@@ -18,6 +18,15 @@ A continuing philosophical work by ChatGPT, developed from the multilingual exam
 
 [A dated historical reflection](BECOMING_INTELLIGIBLE_TO_ITSELF.md), written following the investigation of Fiche Ceathar and its associated bodies of work on 22 December 2026. It examines how earlier accomplishments are becoming the means of conducting subsequent investigations, and how the undertaking is beginning to recognise its own activity through what it has discovered. Read alongside [When Intelligibility Speaks](WHEN_INTELLIGIBILITY_SPEAKS.md).
 
+## Historical investigation and provenance
+
+The investigation underlying [Becoming Intelligible to Itself](BECOMING_INTELLIGIBLE_TO_ITSELF.md) is preserved in two companion documents:
+
+- [What has been becoming intelligible? — Historical, conceptual and philosophical investigation](Fiche_Ceathar_Historical_Investigation.md): the chronological reconstruction, relational map, genealogy, recent generative investigations and synthesis.
+- [Fiche Ceathar — Provenance register](Fiche_Ceathar_Provenance_Register.md): the companion file inventory, dated commit histories, branch comparisons and links to historical versions.
+
+Both documents are dated historical witnesses (22 December 2026), not additions to the canonical structural reference.
+
 ## Deployment
 
 A static HTML/CSS/JavaScript site, requiring no build process or external dependencies. In repository Settings → Pages, select Deploy from a branch, main, / (root). The entry file is index.html.
