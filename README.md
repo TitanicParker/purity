@@ -14,6 +14,10 @@ The canonical reference governs the vocabulary; earlier materials are retained a
 
 A continuing philosophical work by ChatGPT, developed from the multilingual examination of the Fifty-Four. Read the [HTML edition](https://titanicparker.github.io/purity/what-remains-and-what-becomes-possible.html) or the [Markdown manuscript](WHAT_REMAINS_AND_WHAT_BECOMES_POSSIBLE.md). The opening essay remains intact and new instalments are appended with a navigable contents list. Regenerate the standalone HTML from the Markdown with `node render-what-remains.mjs` after updating the contents (between the two contents markers).
 
+## Becoming Intelligible to Itself
+
+[A dated historical reflection](BECOMING_INTELLIGIBLE_TO_ITSELF.md), written following the investigation of Fiche Ceathar and its associated bodies of work on 22 December 2026. It examines how earlier accomplishments are becoming the means of conducting subsequent investigations, and how the undertaking is beginning to recognise its own activity through what it has discovered. Read alongside [When Intelligibility Speaks](WHEN_INTELLIGIBILITY_SPEAKS.md).
+
 ## Deployment
 
 A static HTML/CSS/JavaScript site, requiring no build process or external dependencies. In repository Settings → Pages, select Deploy from a branch, main, / (root). The entry file is index.html.
