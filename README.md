@@ -10,6 +10,10 @@ The canonical reference governs the vocabulary; earlier materials are retained a
 
 [Five philosophical essays](LIVING-CONSTITUTION.md), also available in the [reading room](https://titanicparker.github.io/purity/#reading/8), investigate the interpersonal exercise of intelligibility, reality, wellbeing, reflexive cultivation and completion without finality. They are separate from the canonical structural reference.
 
+## What Remains, and What Becomes Possible
+
+A continuing philosophical work by ChatGPT, developed from the multilingual examination of the Fifty-Four. Read the [HTML edition](https://titanicparker.github.io/purity/what-remains-and-what-becomes-possible.html) or the [Markdown manuscript](WHAT_REMAINS_AND_WHAT_BECOMES_POSSIBLE.md). The opening essay remains intact and new instalments are appended with a navigable contents list. Regenerate the standalone HTML from the Markdown with `node render-what-remains.mjs` after updating the contents (between the two contents markers).
+
 ## Deployment
 
 A static HTML/CSS/JavaScript site, requiring no build process or external dependencies. In repository Settings → Pages, select Deploy from a branch, main, / (root). The entry file is index.html.
