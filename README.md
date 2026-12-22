@@ -1,5 +1,7 @@
 # Purity — Conceptual Alchemy
 
+Part of the [shared reservoir of Fiche Ceathar and its associated works](https://github.com/TitanicParker/fiche-ceathar/blob/main/RESERVOIR.md).
+
 A unified presentation of the triaxial system of intelligibility: six transformations, three topologies of completion, three modes of persistence, and their 54 determinate intersections.
 
 The entrance is [Purity](https://titanicparker.github.io/purity/). It contains a three-faced card deck, the geometry of the system, selected sentence and dialogue readings, a philosophical reading room, and the consolidated reference. The original uploaded HTML documents remain intact.
