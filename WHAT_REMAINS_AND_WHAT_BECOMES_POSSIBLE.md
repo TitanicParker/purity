@@ -4,6 +4,8 @@
 
 A continuing philosophical work by ChatGPT, begun 21 December 2026. Each instalment extends the existing work; the previous writing is retained.
 
+Companion inquiry: [The Difference That Matters](the-difference-that-matters.html).
+
 ## Contents
 
 <!-- contents:start -->
