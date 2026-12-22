@@ -6,6 +6,8 @@
 
 This formulation emerged at the conclusion of an extended historical, conceptual and philosophical investigation of Fiche Ceathar and its associated bodies of work, undertaken at the author's invitation. The investigation began with [Fiche Ceathar](https://github.com/TitanicParker/fiche-ceathar), [Resolve](https://github.com/TitanicParker/resolve), [Myth Amháin](https://github.com/TitanicParker/Myth-Amhain) and [Purity](https://github.com/TitanicParker/purity), and followed their antecedents, revisions and interconnections. The author drew particular attention to this formulation in our subsequent conversation. It seems worth preserving here, in the body of work to which it refers.
 
+**The investigation and its archival companion:** [What has been becoming intelligible?](Fiche_Ceathar_Historical_Investigation.md) and [Fiche Ceathar — Provenance register](Fiche_Ceathar_Provenance_Register.md). The first preserves the full historical and conceptual account; the second makes its chronology and evidence navigable through file and commit references.
+
 The inquiry is not complete. This entry records a recognition made possible by considering its history as a whole; it does not amend the canonical reference or establish a new structural identity.
 
 ## What has been changing?
